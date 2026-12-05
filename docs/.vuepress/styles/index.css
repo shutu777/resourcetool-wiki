@@ -1,24 +1,14 @@
-/* ResourceTool Wiki theme overrides */
+/* ResourceTool Wiki — 尊重 Plume 原生样式，仅做主题色与克制字号统一 */
 
 :root {
   --vp-c-turquoise-1: #2563eb;
   --vp-c-turquoise-2: #1d4ed8;
   --vp-c-turquoise-3: #1e40af;
-  --vp-c-turquoise-soft: rgb(37 99 235 / 0.12);
+  --vp-c-turquoise-soft: rgb(37 99 235 / 0.1);
   --vp-c-brand-1: #2563eb;
   --vp-c-brand-2: #1d4ed8;
   --vp-c-brand-3: #1e40af;
-  --vp-c-brand-soft: rgb(37 99 235 / 0.12);
-  --vp-home-hero-name-color: #172033;
-  --vp-home-hero-name-background: none;
-  --vp-home-hero-tagline: var(--vp-c-text-1);
-  --vp-home-hero-text: var(--vp-c-text-2);
-  --vp-home-hero-image-background-image: radial-gradient(
-    circle,
-    rgb(37 99 235 / 0.12),
-    transparent 68%
-  );
-  --vp-home-hero-image-filter: blur(18px);
+  --vp-c-brand-soft: rgb(37 99 235 / 0.1);
 }
 
 [data-theme="dark"] {
@@ -30,133 +20,20 @@
   --vp-c-brand-2: #93c5fd;
   --vp-c-brand-3: #bfdbfe;
   --vp-c-brand-soft: rgb(96 165 250 / 0.14);
-  --vp-home-hero-name-color: #f8fafc;
 }
 
-/* A compact product introduction that leaves the first guide section visible. */
-.vp-doc-hero {
-  min-height: auto !important;
-  padding-top: 72px !important;
-  padding-bottom: 56px !important;
+/* 自定义首页全宽容器 */
+.vp-home-custom {
+  padding: 0 !important;
 }
 
-.vp-doc-hero .name {
-  margin-bottom: 12px;
-  font-size: 56px;
-  letter-spacing: 0;
+.vp-home-custom > .container {
+  max-width: none !important;
+  padding: 0 !important;
 }
 
-.vp-doc-hero .tagline {
-  margin-top: 0;
-  margin-bottom: 14px;
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
-.vp-doc-hero .text {
-  max-width: 610px;
-  font-size: 40px;
-  line-height: 1.35;
-  letter-spacing: 0;
-}
-
-.vp-doc-hero .actions {
-  margin-top: 26px;
-  gap: 12px;
-}
-
-/* Keep homepage sections readable on wide displays. */
-.vp-home-box {
-  max-width: 1120px;
-  margin-inline: auto;
-}
-
-.vp-home-features {
-  padding-top: 48px;
-  padding-bottom: 48px;
-}
-
-.vp-home-features + .vp-home-features {
-  padding-top: 24px;
-}
-
-.vp-home-features .title {
-  letter-spacing: 0;
-}
-
-.vp-home-features .description {
-  max-width: 620px;
-  margin-inline: auto;
-  line-height: 1.7;
-}
-
-.vp-feature-box {
-  padding: 24px !important;
-  border-color: transparent !important;
-  border-radius: 8px !important;
-  background: var(--vp-c-bg-soft) !important;
-  box-shadow: none !important;
-}
-
-.vp-feature-box .vp-feature-icon {
-  width: 40px !important;
-  height: 40px !important;
-  overflow: visible !important;
-  color: var(--vp-c-brand-1);
-}
-
-.vp-feature-box .vp-feature-icon .vp-icon,
-.vp-feature-box .vp-feature-icon img,
-.vp-feature-box .vp-feature-icon svg {
-  width: 40px !important;
-  height: 40px !important;
-  object-fit: contain !important;
-}
-
-.vp-feature-box .vp-feature-title {
-  margin-top: 18px;
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
-.vp-feature-box .vp-feature-details {
-  line-height: 1.65;
-}
-
-.vp-feature-box:hover {
-  border-color: rgb(37 99 235 / 0.24) !important;
-  background: var(--vp-c-bg-elv) !important;
-}
-
-@media (max-width: 767px) {
-  .vp-doc-hero {
-    padding-top: 40px !important;
-    padding-bottom: 36px !important;
-  }
-
-  .vp-doc-hero .name {
-    font-size: 34px;
-  }
-
-  .vp-doc-hero .tagline {
-    font-size: 18px;
-  }
-
-  .vp-doc-hero .text {
-    font-size: 28px;
-    line-height: 1.45;
-  }
-
-  .vp-home-features {
-    padding-top: 36px;
-    padding-bottom: 36px;
-  }
-
-  .vp-feature-box {
-    padding: 20px !important;
-  }
+.vp-home-custom .vp-doc {
+  padding: 0 !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -165,14 +42,9 @@
   }
 }
 
-.vp-container,
-div[class*="language-"],
-table {
-  border-radius: 8px;
-}
-
-table {
-  overflow: hidden;
+.vp-site-name {
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
 }
 
 .vp-doc hr + h2 {
@@ -181,11 +53,32 @@ table {
   border-top: 0;
 }
 
-.vp-sidebar .vp-icon {
-  font-size: 1.1em;
+.vp-doc img {
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
 }
 
-.vp-site-name {
-  font-weight: 700 !important;
-  letter-spacing: 0;
+/* 仅对偏大的原生字号做轻度统一，不破坏 Plume 原生组件布局 */
+.vp-doc .vp-field .field-meta .name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.vp-doc .vp-field {
+  margin: 12px 0;
+  gap: 6px;
+}
+
+.vp-doc .vp-field + .vp-field {
+  padding-top: 12px;
+}
+
+.vp-doc .vp-card-wrapper .title,
+.vp-doc .vp-link-card .link {
+  font-size: 16px;
+}
+
+.vp-doc .vp-mermaid-wrapper svg,
+.vp-doc .mermaid-wrapper svg {
+  max-height: 360px;
 }

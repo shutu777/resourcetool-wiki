@@ -1,6 +1,12 @@
+import { createRequire } from "node:module";
+import path from "node:path";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { defineUserConfig } from "vuepress";
 import { plumeTheme } from "vuepress-theme-plume";
+
+const require = createRequire(import.meta.url);
+const plumeRequire = createRequire(require.resolve("vuepress-theme-plume/package.json"));
+const mdPowerDir = path.dirname(plumeRequire.resolve("vuepress-plugin-md-power/package.json"));
 
 export default defineUserConfig({
   base: "/",
@@ -20,7 +26,22 @@ export default defineUserConfig({
     docsDir: "docs",
     docsBranch: "main",
     editLink: false,
+    markdown: {
+      collapse: true,
+      field: true,
+      timeline: true,
+      table: true,
+      mermaid: true,
+    },
   }),
 
-  bundler: viteBundler(),
+  bundler: viteBundler({
+    viteOptions: {
+      resolve: {
+        alias: {
+          "vuepress-plugin-md-power/components": path.join(mdPowerDir, "dist/client/components"),
+        },
+      },
+    },
+  }),
 });

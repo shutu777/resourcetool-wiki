@@ -10,10 +10,11 @@
     "clean-dev": "vuepress dev docs --clean-cache"
   },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.28",
-    "typescript": "^5.7.0",
-    "vue": "^3.5.13",
-    "vuepress": "2.0.0-rc.28",
-    "vuepress-theme-plume": "^1.0.0-rc.195"
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "mermaid": "^12.4.1",
+    "typescript": "^5.8.0",
+    "vue": "^3.5.47",
+    "vuepress": "2.0.0-rc.33",
+    "vuepress-theme-plume": "1.0.0-rc.220"
   }
 }

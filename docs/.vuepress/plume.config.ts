@@ -13,7 +13,6 @@ export default defineThemeConfig({
 
   navbar,
 
-  // Social links in navbar
   social: [
     {
       icon: "github",
@@ -27,17 +26,14 @@ export default defineThemeConfig({
 
   navbarSocialInclude: ["github", "docker"],
 
-  // Dark mode transition animation
   transition: {
     page: true,
     postList: true,
     appearance: "circle-clip",
   },
 
-  // Show deeper heading outline in aside
-  outline: [2, 4],
+  outline: [2, 3],
 
-  // Document collections with auto-sidebar
   collections: [
     {
       type: "doc",
@@ -45,9 +41,9 @@ export default defineThemeConfig({
       linkPrefix: "/guide/",
       title: "快速开始",
       sidebar: [
-        { text: "快速开始", link: "quick-start" },
-        { text: "使用须知", link: "prerequisites" },
-        { text: "升级指南", link: "upgrade" },
+        { text: "快速部署与上手", link: "quick-start" },
+        { text: "使用须知与核心概念", link: "prerequisites" },
+        { text: "升级与回退指南", link: "upgrade" },
       ],
     },
     {
@@ -57,36 +53,53 @@ export default defineThemeConfig({
       title: "功能详解",
       sidebar: [
         {
-          text: "核心配置",
+          text: "概览与插件库",
           collapsed: false,
           items: [
-            { text: "Emby 302 直链播放", link: "emby302" },
-            { text: "播放错误说明", link: "playback-errors" },
-            { text: "115 云盘配置", link: "pan115" },
-            { text: "Telegram 集成", link: "telegram" },
-            { text: "HDHive 助手", link: "hdhive" },
+            { text: "仪表盘、日志与缓存管理", link: "overview" },
+            { text: "Emby 助手（302 直链）", link: "emby302" },
+            { text: "播放报错排查手册", link: "playback-errors" },
+            { text: "115 助手与多网盘插件", link: "pan115" },
+            { text: "Telegram 助手与签到", link: "telegram" },
           ],
         },
         {
-          text: "Emby 运营",
+          text: "开服与用户面板",
           collapsed: false,
           items: [
             { text: "Emby 用户管理", link: "emby-user-mgmt" },
-            { text: "实例与 Bot", link: "emby-instances" },
-            { text: "签到与积分", link: "checkin-points" },
-            { text: "线路与会话", link: "emby-lines" },
-            { text: "公告与邀请码", link: "emby-codes" },
-            { text: "求片系统", link: "media-requests" },
-            { text: "缺集补漏", link: "missing-fill" },
-            { text: "安全配置", link: "emby-security" },
+            { text: "实例配置、权限模板与 Bot", link: "emby-instances" },
+            { text: "访问线路", link: "emby-lines" },
+            { text: "邀请码与公告管理", link: "emby-codes" },
+            { text: "签到与积分体系", link: "checkin-points" },
+            { text: "求片管理", link: "media-requests" },
+            { text: "用户面板指南", link: "user-panel" },
           ],
         },
         {
-          text: "其他",
+          text: "安全防护",
           collapsed: false,
           items: [
-            { text: "系统管理", link: "system" },
-            { text: "监控大屏", link: "monitor" },
+            { text: "活跃设备", link: "emby-sessions" },
+            { text: "拦截记录", link: "emby-block-logs" },
+            { text: "安全策略与 IP 黑白名单", link: "emby-security" },
+          ],
+        },
+        {
+          text: "监控与补漏",
+          collapsed: false,
+          items: [
+            { text: "监控转发、转存与重试", link: "channel-monitors" },
+            { text: "TG 搜索、缺集扫描与补漏", link: "missing-fill" },
+          ],
+        },
+        {
+          text: "HDHive 与系统",
+          collapsed: false,
+          items: [
+            { text: "HDHive 搜索、助手与签到", link: "hdhive" },
+            { text: "用户权限、备份与系统配置", link: "system" },
+            { text: "公开监控大屏", link: "monitor" },
           ],
         },
       ],
@@ -95,15 +108,14 @@ export default defineThemeConfig({
       type: "doc",
       dir: "faq",
       linkPrefix: "/faq/",
-      title: "FAQ",
+      title: "常见问题",
       sidebar: "auto",
     },
   ],
 
-  // Footer
   footer: {
     message:
-      'ResourceTool Wiki | <a href="https://github.com/shutu777/ResourceTool-Wiki" target="_blank">GitHub</a>',
+      'ResourceTool v3.3.3 官方文档 | <a href="https://github.com/shutu777/ResourceTool-Wiki" target="_blank">GitHub</a>',
     copyright: "Copyright © 2024-2026 ResourceTool",
   },
 });
