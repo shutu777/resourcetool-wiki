@@ -19,6 +19,7 @@ export default defineNavbarConfig([
         text: "概览与插件库",
         items: [
           { text: "仪表盘、日志与缓存", link: "/features/overview/", icon: "material-symbols:dashboard" },
+          { text: "AI / MCP 智能接入", link: "/features/mcp/", icon: "material-symbols:smart-toy" },
           { text: "Emby 助手（302 直链）", link: "/features/emby302/", icon: "material-symbols:play-circle" },
           { text: "播放报错排查手册", link: "/features/playback-errors/", icon: "material-symbols:error" },
           { text: "115 助手与多网盘插件", link: "/features/pan115/", icon: "material-symbols:cloud" },

@@ -59,10 +59,10 @@ const onboardingSteps = [
 const featureModules = [
   {
     group: "概览",
-    title: "仪表盘、日志与缓存",
-    desc: "实时看主机负载、自动切割的系统日志，以及带画质标签的 302 直链缓存卡片。",
+    title: "仪表盘、日志、AI / MCP 与缓存",
+    desc: "实时看主机负载、自动切割系统日志、AI / MCP 远程智能联动与带画质标签的 302 缓存。",
     link: "/features/overview/",
-    tags: ["仪表盘", "系统日志", "缓存管理"],
+    tags: ["仪表盘", "系统日志", "AI / MCP", "缓存管理"],
     color: "#3b82f6",
   },
   {
@@ -160,7 +160,7 @@ const scenarios = [
         <div class="rt-hero-copy">
           <div class="rt-badge">
             <span class="rt-badge-dot" />
-            <span>v3.3.3 官方文档 · 按最新页面菜单全面重构</span>
+            <span>v3.3.4 官方文档 · 新增 AI / MCP 智能接入</span>
           </div>
 
           <h1 class="rt-hero-title">
@@ -221,7 +221,7 @@ const scenarios = [
                 <img src="/logo.png" alt="ResourceTool" class="rt-console-logo dark-only" />
                 <span>ResourceTool 自动化链路</span>
               </div>
-              <span class="rt-console-pill">v3.3.3</span>
+              <span class="rt-console-pill">v3.3.4</span>
             </div>
 
             <div class="rt-console-body">
@@ -286,14 +286,14 @@ const scenarios = [
       </div>
     </section>
 
-    <!-- Feature Map aligned to RT v3.3.3 Navigation -->
+    <!-- Feature Map aligned to RT v3.3.4 Navigation -->
     <section class="rt-section rt-section-tinted">
       <div class="rt-container">
         <div class="rt-section-head">
           <span class="rt-eyebrow">功能地图</span>
           <h2 class="rt-section-title">对照左侧菜单，想查哪个点哪个</h2>
           <p class="rt-section-desc">
-            文档结构已与 ResourceTool v3.3.3 的界面分组完全对齐，每个页面都能找到对应的白话说明。
+            文档结构已与 ResourceTool v3.3.4 的界面分组完全对齐，每个页面都能找到对应的白话说明。
           </p>
         </div>
 

@@ -57,6 +57,7 @@ export default defineThemeConfig({
           collapsed: false,
           items: [
             { text: "仪表盘、日志与缓存管理", link: "overview" },
+            { text: "AI / MCP 智能接入", link: "mcp" },
             { text: "Emby 助手（302 直链）", link: "emby302" },
             { text: "播放报错排查手册", link: "playback-errors" },
             { text: "115 助手与多网盘插件", link: "pan115" },
@@ -115,7 +116,7 @@ export default defineThemeConfig({
 
   footer: {
     message:
-      'ResourceTool v3.3.3 官方文档 | <a href="https://github.com/shutu777/ResourceTool-Wiki" target="_blank">GitHub</a>',
+      'ResourceTool v3.3.4 官方文档 | <a href="https://github.com/shutu777/ResourceTool-Wiki" target="_blank">GitHub</a>',
     copyright: "Copyright © 2024-2026 ResourceTool",
   },
 });
