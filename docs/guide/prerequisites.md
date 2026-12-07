@@ -70,7 +70,7 @@ ResourceTool v3.3 同时原生兼容 **Emby** 和 **Nova** 两种媒体服务器
 在「Emby 助手」里选媒体库类型为 `Emby`。观影榜单安装原版 **Playback Reporting** 插件，海报底部展示 `Playback Data by Emby`。
 :::
 ::: card title="Nova 服务器" icon="material-symbols:live-tv"
-在「Emby 助手」里选媒体库类型为 `Nova`。自动适配 Nova 媒体库 ID、会话合并与统一踢下线接口；观影榜单安装配套 **`playback-reporting`** 插件，海报底部展示 `by Nova`。
+在「Emby 助手」里选媒体库类型为 `Nova`。对齐新版 Nova 媒体库权限与全服批量下发加速（兼容旧版自动回退），同时适配会话合并与统一踢下线；观影榜单安装配套 **`playback-reporting`** 插件，海报底部展示 `by Nova`。
 :::
 ::::
 
