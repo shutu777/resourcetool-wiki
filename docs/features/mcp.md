@@ -6,10 +6,10 @@ permalink: /features/mcp/
 
 # AI / MCP 智能接入
 
-<Badge type="tip" text="v3.4.0 升级 · 仅主管理员" />
+<Badge type="tip" text="v3.4.1 升级 · 仅主管理员" />
 **菜单位置**：`概览 → AI / MCP`
 
-ResourceTool 内置标准远程 **MCP Server（Streamable HTTP）**，提供覆盖全站的 **72 项智能工具** 与 **3 项实时动态协议资源**，让 **Hermes Agent**（接 Telegram Bot）、**Claude Code**、**Cursor**、**Codex CLI**、**Claude Desktop**、**OpenClaw** 等 AI 客户端可以直接查询运行状态、排查 115 风控与播放报错、控制三大 Bot 与全站设置、按剧集组智能识别整理 **MediaTidy 未识别目录**，并按 **「日常操作直通执行 + 高危破坏性操作人工审批」** 的分级策略安全托管站点。
+ResourceTool 内置标准远程 **MCP Server（Streamable HTTP）**，提供覆盖全站的 **73 项智能工具** 与 **3 项实时动态协议资源**，让 **Hermes Agent**（接 Telegram Bot）、**Claude Code**、**Cursor**、**Codex CLI**、**Claude Desktop**、**OpenClaw** 等 AI 客户端可以直接查询运行状态、排查 115 风控与播放报错、控制三大 Bot 与全站设置、按剧集组智能识别整理 **MediaTidy 未识别目录**，并按 **「日常操作直通执行 + 高危破坏性操作人工审批」** 的分级策略安全托管站点。
 
 ::: warning 默认关闭 · 仅主管理员可见
 AI / MCP 服务**默认处于关闭状态**，且整个管理入口仅对**主管理员**可见，普通面板子账号与 Emby 用户均无法访问。
@@ -104,7 +104,7 @@ location /api/mcp {
 
 ---
 
-## 四、MediaTidy 未识别目录智能整理 <Badge type="tip" text="v3.3.7 强化防误判" />
+## 四、MediaTidy 未识别目录智能整理 <Badge type="tip" text="v3.4.1 新增 TG 授信频道反查" />
 
 **位置**：`概览 → AI / MCP → MediaTidy 识别整理`
 
@@ -122,6 +122,7 @@ location /api/mcp {
    - **TMDB 标签写法**：支持 `.{tmdb-ID}`（默认推荐）或 `.[tmdbid=ID]`。
    - **单轮剧集组上限与冷却时长**：默认每轮处理 `10` 组（可设 `1~100`）、已询问滞留组冷却 `24` 小时（可设 `1~168` 小时）。
    - **策略开关**：高置信度自动按组重命名并移动、外挂字幕（`.ass` / `.srt` 等）保留语言后缀跟随视频移动、整理后自底向上清理空文件夹、清理无视频目录的孤立非视频文件（默认关闭防误删）、无新变更时静默不发消息。
+   - **📡 TG 授信频道实时反查（可选 · 多版本歧义消歧）**：针对同名多版本（如《剑来》动漫 vs 真人剧）或英文压制名未命中的滞留组，无需开启 TG 频道索引、非缺集 DLC 即可使用——只需已登录 **TG Session**，添加 3~8 个常转存资源的主力频道（支持关键词搜索或点击 **「加载已加入频道」** 一键勾选并调序）。巡检遇到待确认组时会自动按序实时查询、只读核验 115 分享链接内的 SHA1 / 文件名+大小（或按前 1 天 / 当天 / 后 1 天时间窗口兜底打分）并提取消息中的 TMDB ID；开启 **「强命中自动晋升落盘」** 后，达到 SHA1 或文件名+大小精确一致、唯一 TMDB ID 且季集校验通过时会自动归档并标注 `📡 TG反查晋升`。
 
    打开右上角启用开关并点击 **「保存配置」**。
 
@@ -146,8 +147,10 @@ location /api/mcp {
 - **调度归属**：`mediatidy_get_config` 返回的 `recommended_cron` 仅为建议表达式，**RT 内部不自动定时执行 MediaTidy**，需由外部调度器（如 Hermes / Cron）按该频率调用 `mediatidy_scan_unrecognized`。
 - **`mediatidy_scan_unrecognized` 返回字段与冷却行为**：
   - `scan.groups[]` 固定字段：`group_id`、`scope_dir`、`media_type`（`tv`/`movie`/`unknown`）、`decision`（`high`/`mixed`/`need_confirm`/`skip`/`conflict`）、`reason`、`parsed_title`、`file_count`、`episodes_summary`、`high_count`、`confirm_count`、`skip_count`、`conflict_count`、`subtitle_count`、`sample_files`。
-  - **可选字段（`omitempty`，仅命中或存在时返回，解析请用 `.get()`）**：`tmdb_id`、`matched_title`、`parsed_year`、`candidates`、`sample_proposed`、`confirm_details`、`season_mapped`、`season_map_detail`、`auto_applied`、`batch_id`。
+  - **可选字段（`omitempty`，仅命中或存在时返回，解析请用 `.get()`）**：`tmdb_id`、`matched_title`、`parsed_year`、`candidates`、`sample_proposed`、`confirm_details`、`season_mapped`、`season_map_detail`、`auto_applied`、`batch_id`、`tg_reverse`。
   - **冷却默认行为是隐藏而非标记**：进入冷却期（默认 24 小时）的滞留组会直接从 `scan.groups` 中过滤并计入 `cooled_groups_count`；如需查看全部滞留组请显式传 `include_cooled=true`，如需清空冷却队列请调用 `mediatidy_history_and_rollback(action="reset_cooldown")`。
+- **`mediatidy_reverse_lookup_tg`（TG 授信频道实时反查消歧）**：
+  - 当未识别组存在同名多版本歧义（如动漫 vs 真人剧）或英文压制名未命中时，传入 `group_id`（或 `file_name` + `file_time`）实时检索面板配置的授信频道（无需开启 TG 频道索引，非缺集 DLC 可用）：优先只读拆包 115 分享链接核验 SHA1 与文件名+大小，未命中时按文件转存时间的前一天/当天/后一天时间窗口综合排序并提取频道消息中的 TMDB ID。当开启「强命中自动晋升」且达到 SHA1/文件名+大小精确一致 + 唯一 TMDB ID + 季集校验通过时，`mediatidy_scan_unrecognized` 会在同趟直接晋升归档并记录 `tg_reverse_auto` 操作日志。
 - **`mediatidy_apply_plan` 传参与返回结构**：
   - **推荐按组传 `groups=[{group_id, tmdb_id?, media_type?, user_confirmed}]`**：不传 `tmdb_id` 时沿用服务端识别结果；仅人工纠偏或从多候选中指定条目时再传 `tmdb_id` 覆盖。
   - **支持 `dry_run=true`**：可先预览每条待重命名文件的 `source_path`、`proposed_name`、`target_path` 与跟随字幕，不执行实际改名和移动。
