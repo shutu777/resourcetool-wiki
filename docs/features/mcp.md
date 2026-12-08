@@ -6,7 +6,7 @@ permalink: /features/mcp/
 
 # AI / MCP 智能接入
 
-<Badge type="tip" text="v3.3.7 升级 · 仅主管理员" />
+<Badge type="tip" text="v3.4.0 升级 · 仅主管理员" />
 **菜单位置**：`概览 → AI / MCP`
 
 ResourceTool 内置标准远程 **MCP Server（Streamable HTTP）**，提供覆盖全站的 **72 项智能工具** 与 **3 项实时动态协议资源**，让 **Hermes Agent**（接 Telegram Bot）、**Claude Code**、**Cursor**、**Codex CLI**、**Claude Desktop**、**OpenClaw** 等 AI 客户端可以直接查询运行状态、排查 115 风控与播放报错、控制三大 Bot 与全站设置、按剧集组智能识别整理 **MediaTidy 未识别目录**，并按 **「日常操作直通执行 + 高危破坏性操作人工审批」** 的分级策略安全托管站点。
@@ -140,6 +140,19 @@ location /api/mcp {
 - **「极速消化」与「TG AI 巡检」配合使用**：面板「⚡ 极速消化高置信存量」为纯后台全量并发批处理（不消耗 AI Token），适合初次启用或存量积压时一次性清掉明确可识别的大头；日常维护推荐配合 Hermes / Telegram 定时巡检，自动处理新增高置信项，并把筛剩下的「待确认」汇总为 1 条折叠简报交由管理员回复确认。两者共用单飞运行锁，不会并发冲突。
 - **单飞防重入、冷却防饿死与一键回滚**：上一轮仍在运行时自动跳过防冲突；待确认组进入冷却期后不重复催问并自动往后扫新组，有新集落盘自动唤醒，也可在页头一键 **「重置冷却」**；页面底部 **「整理操作日志」** 支持按状态筛选、分页查看、清空记录，并支持 **「单集回滚」** 或按同批次一键 **「整组回滚」**（含跟随字幕一并恢复原路径）。
 :::
+
+### MediaTidy MCP 调用速查（面向 AI Agent）
+
+- **调度归属**：`mediatidy_get_config` 返回的 `recommended_cron` 仅为建议表达式，**RT 内部不自动定时执行 MediaTidy**，需由外部调度器（如 Hermes / Cron）按该频率调用 `mediatidy_scan_unrecognized`。
+- **`mediatidy_scan_unrecognized` 返回字段与冷却行为**：
+  - `scan.groups[]` 固定字段：`group_id`、`scope_dir`、`media_type`（`tv`/`movie`/`unknown`）、`decision`（`high`/`mixed`/`need_confirm`/`skip`/`conflict`）、`reason`、`parsed_title`、`file_count`、`episodes_summary`、`high_count`、`confirm_count`、`skip_count`、`conflict_count`、`subtitle_count`、`sample_files`。
+  - **可选字段（`omitempty`，仅命中或存在时返回，解析请用 `.get()`）**：`tmdb_id`、`matched_title`、`parsed_year`、`candidates`、`sample_proposed`、`confirm_details`、`season_mapped`、`season_map_detail`、`auto_applied`、`batch_id`。
+  - **冷却默认行为是隐藏而非标记**：进入冷却期（默认 24 小时）的滞留组会直接从 `scan.groups` 中过滤并计入 `cooled_groups_count`；如需查看全部滞留组请显式传 `include_cooled=true`，如需清空冷却队列请调用 `mediatidy_history_and_rollback(action="reset_cooldown")`。
+- **`mediatidy_apply_plan` 传参与返回结构**：
+  - **推荐按组传 `groups=[{group_id, tmdb_id?, media_type?, user_confirmed}]`**：不传 `tmdb_id` 时沿用服务端识别结果；仅人工纠偏或从多候选中指定条目时再传 `tmdb_id` 覆盖。
+  - **支持 `dry_run=true`**：可先预览每条待重命名文件的 `source_path`、`proposed_name`、`target_path` 与跟随字幕，不执行实际改名和移动。
+  - **双模式与双返回结构**：`groups` 结果在 `group_execution`（含 `total_done`/`total_skipped`/`total_failed` 及 `groups[].skipped_reasons`）；`items` 结果在 `item_execution`（含 `results[].message`）。若同时传入 `groups` 和 `items`，服务端会先执行 `groups` 再执行 `items` 并同时返回两块结果。
+- **限流与本地技能扩展**：每个 MCP 令牌默认限流 **60 次/分**（可在令牌配置中调整），触发 HTTP `429` 时会返回 `Retry-After` 响应头与 `retry_after` 秒数；若需保留站点自定义 Agent 约定，可在 `SKILL.md` 同目录新建 `SKILL.local.md`，官方一键安装命令不会覆盖该文件。
 
 ---
 
