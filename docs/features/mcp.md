@@ -6,7 +6,7 @@ permalink: /features/mcp/
 
 # AI / MCP 智能接入
 
-<Badge type="tip" text="v3.4.1 升级 · 仅主管理员" />
+<Badge type="tip" text="v3.4.2 升级 · 仅主管理员" />
 **菜单位置**：`概览 → AI / MCP`
 
 ResourceTool 内置标准远程 **MCP Server（Streamable HTTP）**，提供覆盖全站的 **73 项智能工具** 与 **3 项实时动态协议资源**，让 **Hermes Agent**（接 Telegram Bot）、**Claude Code**、**Cursor**、**Codex CLI**、**Claude Desktop**、**OpenClaw** 等 AI 客户端可以直接查询运行状态、排查 115 风控与播放报错、控制三大 Bot 与全站设置、按剧集组智能识别整理 **MediaTidy 未识别目录**，并按 **「日常操作直通执行 + 高危破坏性操作人工审批」** 的分级策略安全托管站点。
@@ -104,7 +104,7 @@ location /api/mcp {
 
 ---
 
-## 四、MediaTidy 未识别目录智能整理 <Badge type="tip" text="v3.4.1 新增 TG 授信频道反查" />
+## 四、MediaTidy 未识别目录智能整理 <Badge type="tip" text="v3.4.2 新增 TG 授信频道反查" />
 
 **位置**：`概览 → AI / MCP → MediaTidy 识别整理`
 

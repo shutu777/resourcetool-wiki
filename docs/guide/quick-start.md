@@ -6,7 +6,7 @@ permalink: /guide/quick-start/
 
 # 快速部署与上手
 
-<Badge type="tip" text="v3.4.1" />
+<Badge type="tip" text="v3.4.2" />
 ## ResourceTool 是做什么的？
 
 **ResourceTool** 是一套把「找片 → 自动转存 → 302 直链看片 → 开服运营与安全防护」装进同一个面板的自动化管理平台，原生支持 **Emby / Nova** 双内核，以及 **115 / 阿里云盘 / 百度网盘 / CloudDrive2**。
