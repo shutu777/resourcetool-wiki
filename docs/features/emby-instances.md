@@ -23,7 +23,7 @@ permalink: /features/emby-instances/
 
 @tab:active 1. Bot 与运营（5 项）
 
-- **Bot 配置**：填写 [@BotFather](https://t.me/BotFather) 申请的 Token（带测试按钮）、管理员 Telegram ID（支持群匿名管理员）、绑定群组 ID（退群检测与群管指令）、自定义欢迎语（支持 `{name}` / `{user}` 与 HTML）和封面图。
+- **Bot 配置**：填写 [@BotFather](https://t.me/BotFather) 申请的 Token（带测试按钮，启用时自动拦截与其他已启用实例重复的 Bot Token，防止多实例争抢同一 Bot 消息）、管理员 Telegram ID（支持群匿名管理员）、绑定群组 ID（退群检测与群管指令）、自定义欢迎语（支持 `{name}` / `{user}` 与 HTML）和封面图。多实例下每个 Emby Bot 仅接受本实例账号生成的 `/bind` 绑定码，误发到其他实例 Bot 会直接拒绝并提示该绑定码归属的实例名称，不会消耗原绑定码。
 - **入库通知（Webhook）**：开启「实时入库通知」保存后自动生成专属 `/api/emby/webhook/<secret>`，粘贴进 Emby / Nova 的 Webhook 插件即可；支持「每日入库统计」（每天 24:00 汇总昨日新增）、多群组/频道推送、内置主题模板与海报开关，自带「发送测试」。
 - **观影榜单**：顶部自带插件检测条（Emby 检测原版 **Playback Reporting**，Nova 检测配套 **`playback-reporting`**）；支持定时推送（快捷选 08:00 / 09:30 / 20:00，海报统计前 24 小时滚动窗口；Bot 日/周/月榜按自然日历统计）、置顶消息、在线预览与发送测试海报。
 - **运营积分**：切换 `标准模式` 或 `签到模式`（解锁每日签到、积分兑换续期/白名单/解封/开号码、积分自动续费），设置生命周期策略（到期删除含保留天数默认 7 天 / 到期保留）及邀请码群播报。
@@ -67,7 +67,7 @@ permalink: /features/emby-instances/
 | 命令 | 作用 |
 |------|------|
 | `/start` | 打开交互主菜单（个人信息、线路、改密、Cookie、续期、求片等） |
-| `/bind 绑定码` | 绑定已有 Emby 账号 |
+| `/bind 绑定码` | 绑定已有 Emby 账号（仅限发送至账号所属实例的 Emby Bot） |
 | `/invite 邀请码` | 用邀请码注册或续期 |
 | `/userinfo` / `/status` | 查看账号到期时间与模式 / 服务器状态与线路 |
 | `/copy` | 一键复制开号信息（线路 + 账号 + 密码） |
