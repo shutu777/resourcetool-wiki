@@ -78,7 +78,7 @@ permalink: /features/overview/
 插件库将常用网盘、签到与自动化工具做成卡片入口，点击直达对应文档：
 
 <CardGrid :cols="{ sm: 1, md: 2, lg: 3 }">
-  <LinkCard title="AI / MCP 智能接入" href="/features/mcp/" description="标准远程 MCP 服务、受控审批运维与 Hermes / TG 联动" icon="material-symbols:smart-toy" />
+  <LinkCard title="AI / MCP 智能接入" href="/features/mcp/" description="全站智能分级托管、三大 Bot 控制与 MediaTidy 智能识别整理" icon="material-symbols:smart-toy" />
   <LinkCard title="115 助手与运维插件" href="/features/pan115/" description="115 扫码、健康检查、签到、云下载" icon="material-symbols:cloud" />
   <LinkCard title="CloudDrive2 / 阿里 / 百度" href="/features/pan115/#三、clouddrive2-助手" description="CD2 gRPC 加速查询，阿里与百度扫码转存" icon="material-symbols:hard-drive" />
   <LinkCard title="Telegram 助手与签到" href="/features/telegram/" description="MTProto Session、主 Bot 与定时签到指令" icon="material-symbols:send" />

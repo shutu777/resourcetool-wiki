@@ -36,7 +36,7 @@ ResourceTool 使用 Docker 容器运行，数据库结构会在新版本启动�
    ```
 
    ::: tip 优雅停机保护
-   新版 `docker-compose.yml` 配置了 `stop_grace_period: 45s`，重启时旧容器会安全保存直链缓存后再退出。
+   新版 `docker-compose.yml` 与 `docker-compose_max.yml` 均配置了 `stop_grace_period: 45s`，重启时旧容器会安全保存直链缓存并完成数据库检查点后再退出，避免下次冷启动变慢。
    :::
 
 3. **观察启动日志**
@@ -96,7 +96,7 @@ docker logs -f --tail 50 resource-tool
   ```yaml title="docker-compose.yml" {3}
   services:
     resource-tool:
-      image: shutu736/resource-tool:v.3.3.4
+      image: shutu736/resource-tool:v.3.3.8
   ```
 
 - 没配 115 自动备份时，如何手动冷备份整个 `/data`？
