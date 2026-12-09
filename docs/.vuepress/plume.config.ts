@@ -116,7 +116,7 @@ export default defineThemeConfig({
 
   footer: {
     message:
-      'ResourceTool v3.4.3 官方文档 | <a href="https://github.com/shutu777/ResourceTool-Wiki" target="_blank">GitHub</a>',
+      'ResourceTool v3.4.4 官方文档 | <a href="https://github.com/shutu777/ResourceTool-Wiki" target="_blank">GitHub</a>',
     copyright: "Copyright © 2024-2026 ResourceTool",
   },
 });

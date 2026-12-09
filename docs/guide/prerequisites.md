@@ -128,6 +128,6 @@ flowchart LR
   <LinkCard title="开服与用户面板" href="/features/emby-user-mgmt/" description="Emby 用户、实例配置、线路、邀请码、求片、公告与用户面板" icon="material-symbols:manage-accounts" />
   <LinkCard title="安全防护" href="/features/emby-security/" description="活跃设备、拦截记录、安全策略与 IP 黑白名单" icon="material-symbols:shield" />
   <LinkCard title="监控与转存" href="/features/channel-monitors/" description="监控转发、监控转存、转存重试与公开投稿页" icon="material-symbols:cell-tower" />
-  <LinkCard title="缺集补漏" href="/features/missing-fill/" description="Telegram 搜索、缺集扫描、补漏历史与最近入库" icon="material-symbols:playlist-add-check" />
+  <LinkCard title="缺集补漏" href="/features/missing-fill/" description="Telegram 搜索、缺集补漏（看板/执行记录）与最近入库" icon="material-symbols:playlist-add-check" />
   <LinkCard title="HDHive 与系统" href="/features/hdhive/" description="HDHive 搜索/助手/签到、用户权限、备份与系统配置" icon="material-symbols:tune" />
 </CardGrid>
