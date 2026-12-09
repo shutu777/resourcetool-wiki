@@ -6,7 +6,7 @@ permalink: /features/missing-fill/
 
 # TG 搜索、缺集补漏与最近入库
 
-<Badge type="warning" text="专业版" /> <Badge type="tip" text="v3.4.7 升级" />
+<Badge type="warning" text="专业版" /> <Badge type="tip" text="v3.4.7.1 升级" />
 **菜单位置**：`缺集 → Telegram 搜索 / 缺集补漏 / 最近入库`
 
 剧集追更最烦的就是「中间少一集」「最后一集没入库」。**缺集** 分组通过 Telegram Session 实时检索资源频道（零本地索引、零磁盘膨胀），自动对照 TMDB 扫描 Emby / Nova 剧集缺口，并在统一的「缺集补漏」工作台内完成一键全量补齐、人工挑源转存与执行记录回溯。
