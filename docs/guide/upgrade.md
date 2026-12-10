@@ -96,7 +96,7 @@ docker logs -f --tail 50 resource-tool
   ```yaml title="docker-compose.yml" {3}
   services:
     resource-tool:
-      image: shutu736/resource-tool:v.3.4.7.1
+      image: shutu736/resource-tool:v.3.4.8
   ```
 
 - 没配 115 自动备份时，如何手动冷备份整个 `/data`？
