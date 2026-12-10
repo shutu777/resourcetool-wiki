@@ -160,7 +160,7 @@ const scenarios = [
         <div class="rt-hero-copy">
           <div class="rt-badge">
             <span class="rt-badge-dot" />
-            <span>v3.4.9 官方文档 · 302 极速播放与全站 AI / MCP</span>
+            <span>v3.4.9.2 官方文档 · 302 极速播放与全站 AI / MCP</span>
           </div>
 
           <h1 class="rt-hero-title">
@@ -221,7 +221,7 @@ const scenarios = [
                 <img src="/logo.png" alt="ResourceTool" class="rt-console-logo dark-only" />
                 <span>ResourceTool 自动化链路</span>
               </div>
-              <span class="rt-console-pill">v3.4.9</span>
+              <span class="rt-console-pill">v3.4.9.2</span>
             </div>
 
             <div class="rt-console-body">
@@ -286,14 +286,14 @@ const scenarios = [
       </div>
     </section>
 
-    <!-- Feature Map aligned to RT v3.4.9 Navigation -->
+    <!-- Feature Map aligned to RT v3.4.9.2 Navigation -->
     <section class="rt-section rt-section-tinted">
       <div class="rt-container">
         <div class="rt-section-head">
           <span class="rt-eyebrow">功能地图</span>
           <h2 class="rt-section-title">对照左侧菜单，想查哪个点哪个</h2>
           <p class="rt-section-desc">
-            文档结构已与 ResourceTool v3.4.9 的界面分组完全对齐，每个页面都能找到对应的白话说明。
+            文档结构已与 ResourceTool v3.4.9.2 的界面分组完全对齐，每个页面都能找到对应的白话说明。
           </p>
         </div>
 
