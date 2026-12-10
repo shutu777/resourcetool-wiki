@@ -77,7 +77,7 @@ docker logs -f --tail 50 resource-tool
 全局「115 单账号在线播放上限」默认以 `5` 路生效，可在 **系统配置 → 播放与流控** 热更新调整为 `5`~`10` 路，无需重启。
 :::
 ::: card title="日志自动切割归档" icon="material-symbols:description"
-单份日志满 `20 MB` 自动切割归档，默认保留 `7` 天。可通过 `RESOURCE_LOG_MAX_SIZE_MB` 和 `RESOURCE_LOG_RETENTION_DAYS` 调节。
+单份日志满 `2 MB` 自动切割归档并输出日常 `INFO` 记录，默认保留 `7` 天。可通过 `RESOURCE_LOG_MAX_SIZE_MB` 和 `RESOURCE_LOG_RETENTION_DAYS` 调节。
 :::
 ::::
 
@@ -96,7 +96,7 @@ docker logs -f --tail 50 resource-tool
   ```yaml title="docker-compose.yml" {3}
   services:
     resource-tool:
-      image: shutu736/resource-tool:v.3.5.0
+      image: shutu736/resource-tool:v.3.5.1
   ```
 
 - 没配 115 自动备份时，如何手动冷备份整个 `/data`？
