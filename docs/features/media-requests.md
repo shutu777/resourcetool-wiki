@@ -9,7 +9,7 @@ permalink: /features/media-requests/
 <Badge type="tip" text="开服版" />
 **菜单位置**：`开服 → 求片管理`（需先在 `开服 → 实例配置 → 求片系统` 开启总开关）
 
-用户可在 **用户面板 → 求片中心** 或 **Emby Bot（`/request`）** 提交新片求片、缺集报告或异常反馈，管理员在后台统一处理，还可联动 **HDHive 自动找片** 与 **MoviePilot v2 订阅** 自动补齐。
+用户可在 **用户面板 → 求片中心** 或 **Emby Bot（`/request`）** 提交新片求片、缺集报告或异常反馈，管理员在后台统一处理，还可联动 **求片自动找片（HDHive / Telegram 实时来源）** 与 **MoviePilot v2 订阅** 自动补齐。
 
 ---
 
@@ -19,8 +19,8 @@ permalink: /features/media-requests/
 ::: card title="限频与黑名单" icon="material-symbols:rule"
 分别设置电影、剧集的求片周期天数与次数上限（`0` 不限），支持把恶意刷片用户加入求片黑名单。
 :::
-::: card title="HDHive 自动找片" icon="material-symbols:auto-awesome"
-按 Cron 自动将待处理求片拿去 HDHive 搜索，按「系统配置 → HDHive 策略」画质优先级自动转存到指定 115 目录。
+::: card title="求片自动找片（v3.5.5 支持双来源）" icon="material-symbols:auto-awesome"
+按 Cron 扫描待处理的新片、缺集、异常和 MP 订阅求片，按「系统配置 → HDHive 策略」全局画质优先级自动检索并转存到指定 115 目录。开通「缺集补漏」授权且具备「Telegram 搜索 / 缺集补漏」菜单权限时，可独立开关 **HDHive 搜索来源** 与 **Telegram 实时来源**，自由切换为「仅 Telegram」、「仅 HDHive」或「HDHive 优先 + Telegram 兜底」；Telegram 来源复用匹配分阈值并支持多候选自动回退，转存后自动向求片用户发送 TG 私聊通知（管理员 MP 订阅即时找片同步支持）。
 :::
 ::: card title="MoviePilot 订阅" icon="material-symbols:rss-feed"
 生成 `/mp/<token>` 订阅地址供 MoviePilot 拉取，支持找片成功发群通知，内置 **突发风控**（默认 10 分钟最多 3 条）防刷爆。
