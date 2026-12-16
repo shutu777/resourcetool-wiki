@@ -6,7 +6,7 @@ permalink: /guide/quick-start/
 
 # 快速部署与上手
 
-<Badge type="tip" text="v3.5.6" />
+<Badge type="tip" text="v3.5.7" />
 ## ResourceTool 是做什么的？
 
 **ResourceTool** 是一套把「找片 → 自动转存 → 302 直链看片 → 开服运营与安全防护」装进同一个面板的自动化管理平台，原生支持 **Emby / Nova** 双内核，以及 **115 / 阿里云盘 / 百度网盘 / CloudDrive2**。
@@ -170,7 +170,7 @@ ResourceTool 授权码，缺失或无效时容器无法启动。
 @type `string / number`
 @default `256MiB / 50`
 
-Go 运行时软内存上限与垃圾回收阈值；小内存机器建议保持默认。
+Go 运行时软内存上限与垃圾回收阈值；容器已默认内置启用（并为内置网页反代进程单独分配轻量内存预算，避免双进程内存叠加），小内存机器保持默认即可。
 :::
 
 ::: field RESOURCE_WEB_PORT / RESOURCE_PORT
