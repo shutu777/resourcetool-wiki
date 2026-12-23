@@ -38,8 +38,9 @@ export default defineNavbarConfig([
         ],
       },
       {
-        text: "监控、补漏与系统",
+        text: "剧迷、监控、补漏与系统",
         items: [
+          { text: "剧迷搜索与剧迷助手", link: "/features/gimy/", icon: "material-symbols:movie" },
           { text: "监控转发与自动转存", link: "/features/channel-monitors/", icon: "material-symbols:cell-tower" },
           { text: "TG 搜索与缺集补漏", link: "/features/missing-fill/", icon: "material-symbols:playlist-add-check" },
           { text: "HDHive 搜索与助手", link: "/features/hdhive/", icon: "material-symbols:local-fire-department" },

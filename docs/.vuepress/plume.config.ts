@@ -87,11 +87,12 @@ export default defineThemeConfig({
           ],
         },
         {
-          text: "监控与补漏",
+          text: "剧迷、监控与补漏",
           collapsed: false,
           items: [
+            { text: "剧迷搜索与剧迷助手", link: "gimy" },
             { text: "监控转发、转存与重试", link: "channel-monitors" },
-            { text: "TG 搜索、缺集扫描与补漏", link: "missing-fill" },
+            { text: "TG 搜索、缺集补漏与最近入库", link: "missing-fill" },
           ],
         },
         {
@@ -116,7 +117,7 @@ export default defineThemeConfig({
 
   footer: {
     message:
-      'ResourceTool v3.5.9.2 官方文档 | <a href="https://github.com/shutu777/ResourceTool-Wiki" target="_blank">GitHub</a>',
+      'ResourceTool v3.6.0 官方文档 | <a href="https://github.com/shutu777/ResourceTool-Wiki" target="_blank">GitHub</a>',
     copyright: "Copyright © 2024-2026 ResourceTool",
   },
 });

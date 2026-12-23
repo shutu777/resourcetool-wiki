@@ -5,8 +5,8 @@ const workflowSteps = [
   {
     step: "01",
     label: "资源发现",
-    desc: "HDHive 聚合搜索 · TG 频道监听 · 剧集缺集扫描",
-    tag: "实时监听",
+    desc: "剧迷精准找片 · HDHive 聚合 · TG 频道监听与缺集扫描",
+    tag: "多源联动",
     accent: "blue",
   },
   {
@@ -60,9 +60,9 @@ const featureModules = [
   {
     group: "概览",
     title: "仪表盘、日志、AI / MCP 与缓存",
-    desc: "实时看主机负载、自动切割系统日志、AI / MCP 远程智能联动与带画质标签的 302 缓存。",
+    desc: "实时看主机负载、自动切割系统日志、AI / MCP 中文管家与 Symedia (SA) 智能整理、302 缓存。",
     link: "/features/overview/",
-    tags: ["仪表盘", "系统日志", "AI / MCP", "缓存管理"],
+    tags: ["仪表盘", "AI / MCP", "Symedia (SA)", "缓存管理"],
     color: "#3b82f6",
   },
   {
@@ -106,11 +106,11 @@ const featureModules = [
     color: "#f59e0b",
   },
   {
-    group: "补漏",
-    title: "TG 搜索、缺集扫描与补漏",
-    desc: "扫描媒体库缺失剧集，聚合本地 Telegram 资源库自动搜索补齐，追踪最近入库。",
-    link: "/features/missing-fill/",
-    tags: ["TG 搜索", "缺集补漏", "最近入库"],
+    group: "剧迷 & 补漏",
+    title: "剧迷找片、缺集扫描与补漏",
+    desc: "接入剧迷会员查看全季覆盖并一键转存，支持剧迷 / HDHive / TG 三渠道自动接力补齐缺集。",
+    link: "/features/gimy/",
+    tags: ["剧迷搜索", "剧迷助手", "缺集补漏", "最近入库"],
     color: "#ec4899",
   },
   {
@@ -160,7 +160,7 @@ const scenarios = [
         <div class="rt-hero-copy">
           <div class="rt-badge">
             <span class="rt-badge-dot" />
-            <span>v3.5.9.2 官方文档 · 302 极速播放与全站 AI / MCP</span>
+            <span>v3.6.0 官方文档 · 剧迷接入、302 极速播放与全站 AI / MCP</span>
           </div>
 
           <h1 class="rt-hero-title">
@@ -221,7 +221,7 @@ const scenarios = [
                 <img src="/logo.png" alt="ResourceTool" class="rt-console-logo dark-only" />
                 <span>ResourceTool 自动化链路</span>
               </div>
-              <span class="rt-console-pill">v3.5.9.2</span>
+              <span class="rt-console-pill">v3.6.0</span>
             </div>
 
             <div class="rt-console-body">
@@ -286,14 +286,14 @@ const scenarios = [
       </div>
     </section>
 
-    <!-- Feature Map aligned to RT v3.5.9.2 Navigation -->
+    <!-- Feature Map aligned to RT v3.6.0 Navigation -->
     <section class="rt-section rt-section-tinted">
       <div class="rt-container">
         <div class="rt-section-head">
           <span class="rt-eyebrow">功能地图</span>
           <h2 class="rt-section-title">对照左侧菜单，想查哪个点哪个</h2>
           <p class="rt-section-desc">
-            文档结构已与 ResourceTool v3.5.9.2 的界面分组完全对齐，每个页面都能找到对应的白话说明。
+            文档结构已与 ResourceTool v3.6.0 的界面分组完全对齐，每个页面都能找到对应的白话说明。
           </p>
         </div>
 
