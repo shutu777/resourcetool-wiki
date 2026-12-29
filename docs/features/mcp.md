@@ -6,10 +6,10 @@ permalink: /features/mcp/
 
 # AI / MCP 智能接入
 
-<Badge type="tip" text="v3.6.0 升级 · 仅主管理员" />
+<Badge type="tip" text="v3.6.5 升级 · 仅主管理员" />
 **菜单位置**：`概览 → AI / MCP`
 
-ResourceTool 内置标准远程 **MCP Server（Streamable HTTP）**，提供覆盖全站的智能工具、**18 套 Hermes × Telegram 中文场景技能** 与 **4 项实时动态协议资源**，让 **Hermes Agent**（接 Telegram Bot）、**Claude Code**、**Cursor**、**Codex CLI**、**Claude Desktop**、**OpenClaw** 等 AI 客户端可以用自然中文查询运行状态、排查 115 风控/911 验证与播放报错、联动剧迷（Gimy）与四通道一键转存、控制三大 Bot 与全站设置、按剧集组静默识别整理 **Symedia (SA) 未识别目录**、查阅内置 101 篇 Symedia 官方文档排障，并按 **「日常操作直通执行 + 高危破坏性操作人工审批」** 的分级策略安全托管站点。
+ResourceTool 内置标准远程 **MCP Server（Streamable HTTP）**，提供覆盖全站的智能工具、**22 套 Hermes × Telegram 中文场景技能** 与 **4 项实时动态协议资源**，让 **Hermes Agent**（接 Telegram Bot）、**Claude Code**、**Cursor**、**Codex CLI**、**Claude Desktop**、**OpenClaw** 等 AI 客户端可以用自然中文查询运行状态、排查 115 风控/911 验证与播放报错、联动剧迷（Gimy）与四通道一键转存、控制三大 Bot 与全站设置、按剧集组静默识别整理 **Symedia (SA) 未识别目录**、直连 **Symedia (SA) 实例** 执行归档误识别纠偏/洗版大数据调优/快捷运维、查阅内置 101 篇 Symedia 官方文档排障，并按 **「日常操作直通执行 + 高危破坏性操作人工审批」** 的分级策略安全托管站点。
 
 ::: warning 默认关闭 · 仅主管理员可见
 AI / MCP 服务**默认处于关闭状态**，且整个管理入口仅对**主管理员**可见，普通面板子账号与 Emby 用户均无法访问。
@@ -45,6 +45,7 @@ AI / MCP 服务**默认处于关闭状态**，且整个管理入口仅对**主�
    - *“给用户 alice 续期 30 天，顺便查下她当前有没有在线播放设备”*
    - *“帮我手动推一下主实例的今日观影榜单到群里”*
    - *“看看 Symedia (SA) 有没有需要我确认的待整理影片”*
+   - *“帮我查一下最近 Symedia 有没有归档认错的片子，顺便分析下洗版规则缺陷”*
 ::::
 
 ::: tip 外部反向代理（Nginx / 宝塔 / 1Panel）注意事项
@@ -80,8 +81,8 @@ location /api/mcp {
 | ☁️ **监控与网盘全量管理** (`monitor:write`) | 分级管理 | 管理频道监控转发/转存与手动触发、115 账号/解风控/911 探测恢复/签到/健康检查/重试队列/云下载与恢复、一键转存与离线、HDHive 解锁签到、CD2/云盘配置 | 基础授权 |
 | 🧩 **补漏与缺集管理** (`missing:write`) | 分级管理 | 配置缺集补漏（含剧迷/TG 源校验）与整剧/分季/单集跳过规则、重置剧集冷却、启停扫描与一键补漏、按候选挑源补齐、管理与测试 TG 搜索频道 | 补漏功能 |
 | ⚙️ **系统设置与备份管理** (`system:write`) | 分级管理 | 修改系统配置、清空 302 缓存、日志调试开关与轮转切割、触发数据库备份与更新站点品牌标题 | 基础授权 |
-| 🧹 **Symedia 识别预览** (`symedia:read`) | 只读 | 查看 Symedia (SA) 整理配置、未识别目录预览、TMDB 匹配、授信 TG 频道反查、待人工决策队列与整理历史 | 基础授权 |
-| 🧹 **Symedia 整理执行** (`symedia:write`) | 分级管理 | 执行 Symedia (SA) 重命名移动（支持 CD2 与 115 API 双通道）、永久忽略滞留组、清理安全附属文件与空目录、极速清存量、重置冷却与一键回滚 | 基础授权 |
+| 🧹 **Symedia 识别预览** (`symedia:read`) | 只读 | 查看 Symedia (SA) 整理配置、未识别目录预览、TMDB 匹配、授信 TG 频道反查、待人工决策队列；直连 SA 实例执行健康与 Emby 体检、归档历史误识别巡检、多源铁证纠偏及洗版大数据分析/真机干跑 | 基础授权 |
+| 🧹 **Symedia 整理执行** (`symedia:write`) | 分级管理 | 执行 Symedia (SA) 重命名移动（支持 CD2 与 115 API 双通道）、永久忽略、网盘定时清理与回滚；以及 SA 实例两段式重新归档、洗版规则修改/新增重绑与回滚、同步/归档触发、Emby 维护与多网盘投喂（受写操作总开关门控，不含订阅） | 基础授权 |
 
 ::: info 多重防泄密与防误操作护栏
 - **自动脱敏与体积截断**：所有工具输出与审计参数均自动抹除 115 Cookie、Bearer Token、API Key、JWT、密码、Telegram Bot Token 等敏感凭据，并限制单次返回体积在 48KB 以内。
@@ -108,9 +109,9 @@ location /api/mcp {
 
 ## 四、Symedia (SA) 未识别目录智能整理
 
-**位置**：`概览 → AI / MCP → Symedia (SA) 识别整理`
+**位置**：`概览 → AI / MCP → Symedia (SA) 识别整理`（页面内分为 **「🔌 SA 实例连接与快照」**、**「🧹 未识别智能整理」**、**「🗑️ 网盘定时清理」** 三个子分区，打开时自动定位至已启用的分区）
 
-当你使用 Symedia (SA) 自动整理网盘影视库时，偶尔会有部分命名不规范、英文片名、多候选或 TMDB 合并季的剧集落入「未识别目录」。RT 内置了纯公共存储接口的按剧集组批量识别与静默整理引擎，支持 **CloudDrive2 (gRPC)** 与 **115 网盘接口（直连）** 双通道，不调用任何 Symedia 私有接口。
+当你使用 Symedia (SA) 自动整理网盘影视库时，偶尔会有部分命名不规范、英文片名、多候选或 TMDB 合并季的剧集落入「未识别目录」。RT 在 **「🧹 未识别智能整理」** 中内置了纯公共存储接口的按剧集组批量识别与静默整理引擎，支持 **CloudDrive2 (gRPC)** 与 **115 网盘接口（直连）** 双通道，不调用任何 Symedia 私有接口；同时在 **「🔌 SA 实例连接与快照」** 中支持可选直连 Symedia (SA) 实例，实现归档误识别巡检纠偏、洗版大数据调优与日常快捷运维（严格不含订阅）。
 
 :::: steps
 1. **前置准备**
@@ -132,23 +133,36 @@ location /api/mcp {
 
 4. **网盘定时清理（多目录 · 后缀/关键词 · Cron · Emoji 战报）**
 
-   在同一页面的 **「5. 网盘定时清理」** 卡片中可独立开启网盘垃圾文件定时清理（即使未启用上方未识别整理也可单独生效）：
+   在 **「🗑️ 网盘定时清理」** 子分区中可独立开启网盘垃圾文件定时清理（即使未启用未识别整理也可单独生效）：
    - 支持跟随主存储通道或独立指定 **CloudDrive2 (gRPC)** / **115 网盘接口（直连，仅内置账号）**，可添加多个目标网盘目录（严禁根目录）、配置多个后缀（如 `.iso`、`.torrent`、`.url`）与文件名/子目录关键词（不区分大小写，英文按词边界匹配防误伤正常片名，内置 `sample`、`trailer`、`bonus`、`extras`、`behind the scenes` 等常用忽略关键词一键添加）及 5 段北京时间 Cron（如 `0 4 * * *`）。
    - 支持先点 **「预览扫描（不删）」** 核对命中文件与目录，正式执行后在提示、运行日志与战报中直接展示「成功清理 X 个，失败 Y 个」及失败明细（单文件或空子目录因占用删除失败不触发误报，仅目录扫描失败或超时中断时标注「清理未完整执行」），结果记入 RT 操作历史，并生成带后缀与关键词分布摘要的 Emoji 卡片战报供 Hermes / 客户端推送给你，同时支持一键清空预览/战报（清空临时预览时自动恢复展示上次真实战报）。
 ::::
 
+### Symedia (SA) 实例直连联动（v3.6.5 新增 · 严格不含订阅）
+
+在 **「🔌 SA 实例连接与快照」** 子分区中填写 SA 实例地址与凭据并点击 **「测试双通道连通性」**（局域网直连，绕过系统代理）：
+
+- **双通道分级解锁**：
+  - 仅填写 **实例地址 + 官方 OpenAPI Token (`X-API-Key`)**：即可解锁 SA 服务版本与 Emby 多节点连通体检、同步/归档任务状态查看与触发、Emby 刷新/多版本合并、静态封面生成与多网盘分享/离线链接投喂。
+  - 补充 **SA 登录账号与密码**：进一步解锁 **归档历史误识别巡检**、**多源铁证纠偏与两段式重新归档**、**洗版大数据体检与真机干跑模拟**，以及 **洗版规则增量修改 / 新建规则并自动重绑归档任务**。
+- **凭据安全与写操作总开关**：
+  - 已保存的 Token 与密码自动脱敏隐藏原值并支持一键清空，更换实例地址时绝不继承旧实例凭据。
+  - **「允许 AI 执行写操作」** 总开关默认关闭：关闭时仅开放只读巡检、洗版大数据分析与真机干跑测试；开启后允许触发任务、多网盘投喂、重归档、修改/新增洗版规则与回滚，高风险操作仍强制两段式对话确认（`plan → execute`）。
+- **规则修改快照与一键回滚**：每次 AI 经确认修改洗版规则或新建规则并重绑归档配置前，旧版本会自动备份至面板下方的分页快照列表，随时可查看改动 Diff 并经二次确认后一键恢复（新建规则重绑场景回滚会恢复原归档任务绑定，新建规则仍保留在 SA 规则列表中）。
+
 ### Symedia (SA) MCP 调用速查（面向 AI Agent）
 
-- **工具清单**：`symedia_get_config`、`symedia_scan_unrecognized`、`symedia_lookup_tmdb`、`symedia_reverse_lookup_tg`、`symedia_get_pending_decisions`、`symedia_apply_plan`、`symedia_cleanup`、`symedia_history_and_rollback`、`symedia_scheduled_clean`（多目录/按后缀如 `.iso` 与关键词如 `sample`/Cron 定时清理与美观 Emoji 战报，权限独立隔离为 `symedia:read` / `symedia:write`），以及 `search_symedia_wiki` / `get_symedia_wiki_doc`（检索与精读内置 101 篇 Symedia 官方文档）。
-- **静默不打扰规范**：定时任务优先调用 `symedia_get_pending_decisions(only_unnotified=true, mark_notified=true)`；`should_notify=false` 时 0 消息静默退出。
+- **未识别整理与知识库工具**：`symedia_get_config`、`symedia_scan_unrecognized`、`symedia_lookup_tmdb`、`symedia_reverse_lookup_tg`、`symedia_get_pending_decisions`、`symedia_apply_plan`、`symedia_cleanup`、`symedia_history_and_rollback`、`symedia_scheduled_clean`（多目录/按后缀如 `.iso` 与关键词如 `sample`/Cron 定时清理与美观 Emoji 战报），以及 `search_symedia_wiki` / `get_symedia_wiki_doc`（检索与精读内置 101 篇 Symedia 官方文档）。
+- **SA 实例直连工具（v3.6.5 新增，不含订阅）**：`symedia_system_overview`（实例体检、Emby 探测、任务状态、7/30 天趋势、配置与洗版规则摘要）、`symedia_history_audit`（归档历史误识别快速定位、静默巡检水位线与误报忽略）、`symedia_identify_correction`（联合 TMDB + 授信 TG 频道 115 分享文件名/体积核验 + 联网线索与自定义识别词建议）、`symedia_rearchive`（两段式三路分流安全重归档）、`symedia_wash_analyze`（洗版大数据分析、SA 真机实测打分与历史兼容性模拟）、`symedia_manage_rules`（两段式增量改规则 / 新增规则并自动重绑归档任务 / 快照查询与一键回滚）、`symedia_task_action`（同步/归档触发、Emby 刷新与合并版本、静态封面、多网盘投喂与二次确认停归档）。
+- **静默不打扰规范**：定时任务优先调用 `symedia_get_pending_decisions(only_unnotified=true, mark_notified=true)` 与 `symedia_history_audit(only_new=true, mark_seen=true)`；`should_notify=false` 时 0 消息静默退出。
 - **高级执行参数**：`symedia_apply_plan` 按组支持 `action="ignore"`（永久忽略不再打扰）、`season_override`（强制改季）、`episode_offset`（集号偏移纠偏）与 `conflict_policy="skip"|"delete_source"`。
 - **限流与本地技能扩展**：每个 MCP 令牌默认限流 **60 次/分**，触发 HTTP `429` 时会返回 `Retry-After`；可在 `SKILL.md` 同目录新建 `SKILL.local.md` 保存个人习惯，官方安装命令不会覆盖。
 
 ---
 
-## 五、18 套 Hermes × Telegram 中文技能与双官方 Wiki 知识库
+## 五、22 套 Hermes × Telegram 中文技能与双官方 Wiki 知识库
 
-- **18 套中文场景技能（按权限动态下发）**：在 **`AI / MCP → TG 提示词 & Skills`** 可按分类（巡检体检 / 排障与用户 / Symedia / 寻片与补漏 / 公开群聊）预览手机端排版并一键复制，包含每日巡检、用户看片排障、**截图报错一秒定位（Hermes 多模态）**、**Symedia 静默巡检**、**Symedia 官方文档百科与高频排障专家**、**Symedia 三阶段部署陪跑与配置体检师**、安全研判、求片整理、观影榜单战报、**影迷群聊找片**、**每周影库周报**、115 CK 与 911 实时体检、四通道联合寻片与一键转存、AI 缺集挑源补漏、115 风控根因排查、**到期续期管家**、**网盘与云下载大扫除** 以及 **新用户开号欢迎包**。
+- **22 套中文场景技能（按权限动态下发）**：在 **`AI / MCP → TG 提示词 & Skills`** 可按分类（巡检体检 / 排障与用户 / Symedia / 寻片与补漏 / 公开群聊）预览手机端排版并一键复制，包含每日巡检、用户看片排障、**截图报错一秒定位（Hermes 多模态）**、**Symedia 静默巡检**、**Symedia 归档误识别巡检与精准纠偏**、**Symedia 洗版大数据分析与规则调优**、**Symedia 全局与 Emby 连通性体检**、**Symedia 日常快捷运维助手**、**Symedia 官方文档百科与高频排障专家**、**Symedia 三阶段部署陪跑与配置体检师**、安全研判、求片整理、观影榜单战报、**影迷群聊找片**、**每周影库周报**、115 CK 与 911 实时体检、四通道联合寻片与一键转存、AI 缺集挑源补漏、115 风控根因排查、**到期续期管家**、**网盘与云下载大扫除** 以及 **新用户开号欢迎包**。
 - **动态裁剪 `SKILL.md` 与 `prompts/list`**：服务端会根据令牌权限域与站点授权动态下发可见技能与 `SKILL.md`，公开群聊令牌天然只包含群聊安全技能与公开官方文档答疑。
 - **内置双官方 Wiki 知识库**：同时内置 RT 官方文档与 **Symedia 官方全量 101 篇文档**（覆盖部署与挂载、CD2 缓存、链接同步、刮削归档与大包防风控、权重洗版、30 款插件、自定义识别/渲染词与二级分类、Open API、扩展开发、FAQ 及 Redia / FastEmby / TeleXfer / Navidrome 全家桶，并提供 `resourcetool://symedia-knowledge` 精华手册；管理令牌支持按需联网刷新最新文档，公开群聊仅查内置快照）。AI 遇到部署、升级、302 原理、115 风控、`RT-V01`~`RT-V07` 播放报错或 Symedia 规则/排障提问时，会自动检索官方文档并附带对应链接。
 
