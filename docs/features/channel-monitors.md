@@ -59,7 +59,7 @@ permalink: /features/channel-monitors/
 
 :::: card-grid cols="2"
 ::: card title="一键粘贴自动识别" icon="material-symbols:content-paste"
-投稿人只需粘贴整段分享文本，页面会自动识别其中的 **115 网盘**、**ED2K** 或 **Telegram / Telegraph** 链接，并自动查询估算资源体积大小。
+投稿人只需粘贴整段分享文本，页面会自动识别其中的 **115 网盘**、**ED2K**、**Magnet 磁力** 或 **Telegram / Telegraph** 链接，并自动查询或估算资源体积大小；单条 ED2K / Magnet 保持直发，粘贴多条 ED2K / Magnet 时发布会自动打包生成 Telegraph 网页（开启链接加密的频道自动对页面正文与网页地址做双层加密）。
 :::
 ::: card title="TMDB 元数据 + 规范标签与来源标识" icon="material-symbols:movie-edit"
 支持直接搜索 TMDB 拉取海报、评分与类型，再点选分辨率（`480P`~`8K`）、压制格式（原盘 / REMUX / WEB-DL 等）、字幕语言与字幕类型，并可选填「投稿人」署名；发布后正文末尾自动附带 `📮 来源：频道投稿`（填署名时展示为 `📮 来源：频道投稿 · 投稿人：xxx`），与频道转发消息一目了然区分。
